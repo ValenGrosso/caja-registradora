@@ -4,6 +4,8 @@ Console.WriteLine($"=== {NombreComercio} ===");
 Console.Write("Nombre del cajero: ");
 string nombreCajero = Console.ReadLine();
 
+Console.WriteLine($"Bienvenido/a, {nombreCajero}. Caja abierta.");
+
 decimal totalVenta = 0;
 int cantidadProductos = 0;
 bool ventaCerrada = false;
@@ -34,8 +36,33 @@ do
 
         case "2":
             ventaCerrada = true;
+
+            const decimal DescuentoAlto = 0.10m;
+            const decimal DescuentoMedio = 0.05m;
+
+            decimal porcentajeDescuento;
+
+            if (totalVenta > 50000)
+            {
+                porcentajeDescuento = DescuentoAlto;
+            }
+            else if (totalVenta > 20000)
+            {
+                porcentajeDescuento = DescuentoMedio;
+            }
+            else
+            {
+                porcentajeDescuento = 0;
+            }
+
+            decimal montoDescuento = totalVenta * porcentajeDescuento;
+            decimal totalConDescuento = totalVenta - montoDescuento;
+
             Console.WriteLine();
-            Console.WriteLine($"Venta cerrada. Productos: {cantidadProductos} - Total: ${totalVenta}");
+            Console.WriteLine($"Subtotal: ${totalVenta}");
+            Console.WriteLine($"Descuento aplicado: ${montoDescuento} ({porcentajeDescuento:P0})");
+            Console.WriteLine($"Total con descuento: ${totalConDescuento}");
+            Console.WriteLine($"Productos: {cantidadProductos}");
             break;
 
         default:
