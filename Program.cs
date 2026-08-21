@@ -58,10 +58,48 @@ do
             decimal montoDescuento = totalVenta * porcentajeDescuento;
             decimal totalConDescuento = totalVenta - montoDescuento;
 
+            const decimal DescuentoEfectivo = 0.10m;
+            const decimal RecargoCredito = 0.15m;
+
+            bool medioPagoValido = false;
+
+            do
+            {
+                Console.WriteLine();
+                Console.WriteLine("Medio de pago:");
+                Console.WriteLine("1 - Efectivo");
+                Console.WriteLine("2 - Débito");
+                Console.WriteLine("3 - Crédito");
+                Console.Write("Opción: ");
+                string opcionPago = Console.ReadLine();
+
+                switch (opcionPago)
+                {
+                    case "1":
+                        totalConDescuento -= totalConDescuento * DescuentoEfectivo;
+                        medioPagoValido = true;
+                        break;
+
+                    case "2":
+                        medioPagoValido = true;
+                        break;
+
+                    case "3":
+                        totalConDescuento += totalConDescuento * RecargoCredito;
+                        medioPagoValido = true;
+                        break;
+
+                    default:
+                        Console.WriteLine("Opción inválida.");
+                        break;
+                }
+            }
+            while (!medioPagoValido);
+
             Console.WriteLine();
             Console.WriteLine($"Subtotal: ${totalVenta}");
             Console.WriteLine($"Descuento aplicado: ${montoDescuento} ({porcentajeDescuento:P0})");
-            Console.WriteLine($"Total con descuento: ${totalConDescuento}");
+            Console.WriteLine($"Total final: ${totalConDescuento}");
             Console.WriteLine($"Productos: {cantidadProductos}");
             break;
 
