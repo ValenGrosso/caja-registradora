@@ -61,6 +61,9 @@ do
             const decimal DescuentoEfectivo = 0.10m;
             const decimal RecargoCredito = 0.15m;
 
+            decimal montoDescuentoPago = 0;   
+            decimal montoRecargo = 0;
+
             bool medioPagoValido = false;
 
             do
@@ -76,7 +79,8 @@ do
                 switch (opcionPago)
                 {
                     case "1":
-                        totalConDescuento -= totalConDescuento * DescuentoEfectivo;
+                        montoDescuentoPago = totalConDescuento * DescuentoEfectivo;
+                        totalConDescuento -= montoDescuentoPago;
                         medioPagoValido = true;
                         break;
 
@@ -85,7 +89,8 @@ do
                         break;
 
                     case "3":
-                        totalConDescuento += totalConDescuento * RecargoCredito;
+                        montoRecargo = totalConDescuento * RecargoCredito;
+                        totalConDescuento += montoRecargo;
                         medioPagoValido = true;
                         break;
 
@@ -96,11 +101,42 @@ do
             }
             while (!medioPagoValido);
 
+            decimal descuentoTotal = montoDescuento + montoDescuentoPago;
+
             Console.WriteLine();
-            Console.WriteLine($"Subtotal: ${totalVenta}");
-            Console.WriteLine($"Descuento aplicado: ${montoDescuento} ({porcentajeDescuento:P0})");
-            Console.WriteLine($"Total final: ${totalConDescuento}");
+            for (int i = 0; i < 30; i++)
+            {
+                Console.Write("-");
+            }
+            Console.WriteLine();
+
+            Console.WriteLine($"       {NombreComercio}");
+
+            for (int i = 0; i < 30; i++)
+            {
+                Console.Write("-");
+            }
+            Console.WriteLine();
+
+            Console.WriteLine($"Cajero: {nombreCajero}");
             Console.WriteLine($"Productos: {cantidadProductos}");
+            Console.WriteLine($"Subtotal: {totalVenta}");
+            Console.WriteLine($"Descuento: {descuentoTotal}");
+            Console.WriteLine($"Recargo: {montoRecargo}");
+
+            for (int i = 0; i < 30; i++)
+            {
+                Console.Write("-");
+            }
+            Console.WriteLine();
+
+            Console.WriteLine($"TOTAL: {totalConDescuento}");
+
+            for (int i = 0; i < 30; i++)
+            {
+                Console.Write("-");
+            }
+            Console.WriteLine();
             break;
 
         default:
